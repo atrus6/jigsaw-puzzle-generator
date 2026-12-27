@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://demo/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://addons/jigsaw_puzzle_generator/puzzle.gd" id="2_puzzle"]
+[ext_resource type="Texture2D" path="res://demo/picture.png" id="3_pic"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -2000.0
+offset_top = -2000.0
+offset_right = 4000.0
+offset_bottom = 4000.0
+mouse_filter = 2
+color = Color(0.16, 0.17, 0.2, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(600, 400)
+zoom = Vector2(0.75, 0.75)
+
+[node name="JigsawPuzzle" type="Node2D" parent="."]
+script = ExtResource("2_puzzle")
+puzzle = ExtResource("3_pic")
+number_of_pieces = 48
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Bar" type="HBoxContainer" parent="UI"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 600.0
+offset_bottom = 48.0
+theme_override_constants/separation = 16
+
+[node name="Shuffle" type="Button" parent="UI/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shuffle"
+
+[node name="Status" type="Label" parent="UI/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
